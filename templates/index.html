@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Digital Identity Intelligence Engine — Automated OSINT-powered privacy risk assessment system">
+    <title>Automated Digital Footprint Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <!-- ═══ Animated Background ═══ -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--1"></div>
+    <div class="bg-glow bg-glow--2"></div>
+
+    <div class="app">
+        <!-- ═══ Header ═══ -->
+        <header class="header">
+            <div class="header__logo">
+                <span class="header__icon">🛡️</span>
+                <div>
+                    <h1 class="header__title">Automated Digital Footprint Tracker</h1>
+                    <p class="header__sub">OSINT-Powered Privacy Risk Assessment</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══ Scan Form ═══ -->
+        <section class="card card--form" id="scan-section">
+            <h2 class="card__title">🔍 Start Intelligence Scan</h2>
+            <form id="scan-form" class="scan-form">
+                <div class="scan-form__group">
+                    <select id="query-type" class="scan-form__select">
+                        <option value="username">Username</option>
+                        <option value="email">Email</option>
+                        <option value="phone">Phone</option>
+                    </select>
+                    <input type="text" id="query-input" class="scan-form__input"
+                        placeholder="Enter username, email, or phone number..." required>
+                    <button type="submit" class="btn btn--primary" id="scan-btn">
+                        <span class="btn__text">Scan</span>
+                        <span class="btn__loader" hidden></span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Progress -->
+            <div id="progress-area" class="progress-area" hidden>
+                <div class="progress-bar">
+                    <div class="progress-bar__fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-chips" id="progress-chips"></div>
+            </div>
+        </section>
+
+        <!-- ═══ Results (hidden until scan completes) ═══ -->
+        <div id="results-area" hidden>
+
+            <!-- Row 1: Score + Summary -->
+            <div class="grid grid--2">
+                <section class="card card--score" id="score-card">
+                    <h2 class="card__title">🎯 Risk Score</h2>
+                    <div class="score-ring" id="score-ring">
+                        <svg viewBox="0 0 120 120">
+                            <circle class="score-ring__bg" cx="60" cy="60" r="52" />
+                            <circle class="score-ring__fill" cx="60" cy="60" r="52" id="score-arc" />
+                        </svg>
+                        <div class="score-ring__value" id="score-value">0</div>
+                    </div>
+                    <div class="score-level" id="score-level">—</div>
+                    <div class="score-meta" id="score-meta"></div>
+                </section>
+
+                <section class="card" id="summary-card">
+                    <h2 class="card__title">📊 Scan Summary</h2>
+                    <div class="stat-grid" id="stat-grid"></div>
+                </section>
+            </div>
+
+            <!-- Row 2: Platform Results -->
+            <section class="card" id="platforms-card">
+                <h2 class="card__title">🌐 Platform Intelligence</h2>
+                <div class="platform-grid" id="platform-grid"></div>
+            </section>
+
+            <!-- Row 3: Risk Heatmap + Breakdown -->
+            <div class="grid grid--2">
+                <section class="card" id="heatmap-card">
+                    <h2 class="card__title">🔥 Risk Heatmap</h2>
+                    <div class="heatmap" id="heatmap"></div>
+                </section>
+
+                <section class="card" id="breakdown-card">
+                    <h2 class="card__title">📋 Risk Breakdown</h2>
+                    <div class="breakdown-table" id="breakdown-table"></div>
+                </section>
+            </div>
+
+            <!-- Row 4: Exposure Timeline -->
+            <section class="card" id="timeline-card">
+                <h2 class="card__title">📅 Exposure Timeline</h2>
+                <div class="timeline" id="timeline"></div>
+            </section>
+
+            <!-- Row 5: Identity Correlations -->
+            <section class="card" id="correlation-card">
+                <h2 class="card__title">🔗 Identity Correlations</h2>
+                <div class="correlation-info" id="correlation-info"></div>
+                <div class="correlation-list" id="correlation-list"></div>
+            </section>
+
+            <!-- Row 6: Sensitive Data Findings -->
+            <section class="card" id="sensitive-card">
+                <h2 class="card__title">⚠️ Sensitive Data Findings</h2>
+                <div id="sensitive-findings"></div>
+            </section>
+
+            <!-- Row 7: Recommendations -->
+            <section class="card" id="recs-card">
+                <h2 class="card__title">🛡️ Recommendations</h2>
+                <ul class="recs-list" id="recs-list"></ul>
+            </section>
+
+            <!-- Row 8: Interactive Graph -->
+            <section class="card" id="graph-card">
+                <h2 class="card__title">🕸️ Identity Graph</h2>
+                <div class="graph-container" id="graph-container">
+                    <iframe id="graph-iframe" class="graph-iframe"></iframe>
+                </div>
+            </section>
+
+            <!-- Row 9: Audit Report -->
+            <section class="card" id="audit-card">
+                <h2 class="card__title">📝 Privacy Audit Report</h2>
+                <pre class="audit-report" id="audit-report"></pre>
+            </section>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
